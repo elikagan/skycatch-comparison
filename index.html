@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skycatch vs Propeller - Feature Comparison</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    padding: 60px 80px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .logo svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .logo span {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparison-table thead th {
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: bottom;
+  }
+
+  .comparison-table thead th:first-child {
+    text-align: left;
+    width: 50%;
+  }
+
+  .comparison-table thead th.skycatch {
+    background: #0099e5;
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .comparison-table thead th.propeller {
+    color: #666;
+  }
+
+  /* Category header rows */
+  .category-header td {
+    padding: 28px 0 10px 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #999;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .category-header:first-of-type td {
+    padding-top: 16px;
+  }
+
+  /* Feature rows */
+  .feature-row td {
+    padding: 14px 20px;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .feature-row td:first-child {
+    text-align: left;
+    color: #444;
+    font-weight: 400;
+  }
+
+  .feature-row:hover {
+    background: #fafcff;
+  }
+
+  /* Skycatch column background highlight */
+  .feature-row td:nth-child(2) {
+    background: rgba(0, 153, 229, 0.03);
+  }
+
+  /* Check and X icons */
+  .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e6f7ee;
+  }
+
+  .check svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .check svg path {
+    fill: #22c55e;
+  }
+
+  .x-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fef2f2;
+  }
+
+  .x-mark svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .x-mark svg path {
+    fill: #ef4444;
+  }
+
+  /* Note text */
+  .note {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* Pricing section */
+  .pricing-section {
+    margin-top: 80px;
+  }
+
+  .pricing-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .pricing-subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 40px;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .pricing-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 32px 28px;
+    position: relative;
+  }
+
+  .pricing-card.featured {
+    border-color: #0099e5;
+    box-shadow: 0 4px 24px rgba(0, 153, 229, 0.12);
+  }
+
+  .pricing-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0099e5;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .pricing-tier-name {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  .pricing-tier-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+
+  .pricing-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0099e5;
+    margin-bottom: 20px;
+  }
+
+  .pricing-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    min-height: 60px;
+  }
+
+  .pricing-includes h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 12px;
+  }
+
+  .pricing-includes ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pricing-includes li {
+    font-size: 13px;
+    color: #444;
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .pricing-includes li::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    background: #e6f7ee;
+    border-radius: 50%;
+    margin-top: 1px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M11.2 3.6L5.6 9.8 2.8 7' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 10px;
+  }
+
+  .pricing-time {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .pricing-time-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .pricing-time-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .pricing-propeller {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #bbb;
+    font-style: italic;
+  }
+
+  .download-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #0099e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .download-btn:hover {
+    background: #0077b3;
+  }
+
+  .download-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  .download-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media print {
+    body { padding: 30px 40px; }
+    .pricing-section { page-break-before: always; }
+    .download-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo -->
+<div class="logo">
+  <img src="data:image/png;base64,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" alt="Skycatch" style="height: 36px;">
+</div>
+
+<!-- Download buttons -->
+<div class="download-bar">
+  <button class="download-btn" onclick="downloadPDF('comparison')">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Download Feature Comparison PDF
+  </button>
+  <button class="download-btn" onclick="downloadPDF('pricing')">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Download Pricing Tiers PDF
+  </button>
+</div>
+
+<div class="comparison-wrapper">
+<h1>Skycatch vs Propeller — Feature Comparison</h1>
+
+<table class="comparison-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th class="skycatch">Skycatch</th>
+      <th class="propeller">Propeller</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- ON-PREMISES SOLUTION -->
+    <tr class="category-header"><td colspan="3">On-Premises Solution</td></tr>
+    <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Scalability</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+
+    <!-- CLOUD SOLUTION -->
+    <tr class="category-header"><td colspan="3">Cloud Solution</td></tr>
+    <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Scalability</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+
+    <!-- AUTOMATED ROAD ANALYSIS -->
+    <tr class="category-header"><td colspan="3">Automated Road Analysis</td></tr>
+    <tr class="feature-row"><td>End-to-End Automation</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Centerline Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Width Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Longitudinal Slope Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Camber Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Turn Radius</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Berm Analysis</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Road Roughness Factor</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Design Comparison &amp; Validation</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+
+    <!-- BASIC ANALYSIS TOOLS -->
+    <tr class="category-header"><td colspan="3">Basic Analysis Tools</td></tr>
+    <tr class="feature-row"><td>Annotations</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Distance &amp; Grade</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Volumetrics</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Cut &amp; Fill</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Design File Comparison</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+
+    <!-- CAPTURE AUTOMATION -->
+    <tr class="category-header"><td colspan="3">Capture Automation</td></tr>
+    <tr class="feature-row"><td>Cloud Mission Planning</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Drone-in-a-Box Mission Planning</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Highwall Scanning Capture</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Fully Autonomous Drone Orchestration</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Compliance Management</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Drone Fleet Management</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Automated Flight Record Tracking</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+
+    <!-- POINT SOLUTIONS -->
+    <tr class="category-header"><td colspan="3">Point Solutions</td></tr>
+    <tr class="feature-row"><td>Machine Measure Up</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+
+    <!-- ENTERPRISE -->
+    <tr class="category-header"><td colspan="3">Enterprise</td></tr>
+    <tr class="feature-row"><td>SAML Authentication</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Unlimited Users</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Custom Integrations</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Cloud to Cloud Sync</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Custom ML Development</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="x-mark"><svg viewBox="0 0 14 14"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/></svg></span></td></tr>
+    <tr class="feature-row"><td>Dedicated 24/7 Support</td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="check"><svg viewBox="0 0 14 14"><path d="M11.2 3.6L5.6 9.8 2.8 7" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
+
+  </tbody>
+</table>
+</div>
+
+<!-- PRICING TIERS -->
+<div class="pricing-section">
+  <h2>Pricing Tiers</h2>
+  <p class="pricing-subtitle">Pricing is aligned through a solution fit process with customers to match deployment and pricing with key customer value points.</p>
+
+  <div class="pricing-grid">
+
+    <!-- Tier 1: Cloud -->
+    <div class="pricing-card">
+      <div class="pricing-tier-name">Tier 1</div>
+      <div class="pricing-tier-title">Cloud</div>
+      <div class="pricing-price">$12,000 – $45,000</div>
+      <p class="pricing-desc">Small sites with monthly or weekly reporting where turnaround time is flexible. Low data usage.</p>
+      <div class="pricing-includes">
+        <h4>What's Included</h4>
+        <ul>
+          <li>Per site subscription</li>
+          <li>Baseline processing and collaboration</li>
+          <li>Limited reporting templates</li>
+        </ul>
+      </div>
+      <div class="pricing-includes" style="margin-top: 16px;">
+        <h4>Differentiation</h4>
+        <ul>
+          <li>Automated Processing</li>
+          <li>Capture Automation</li>
+          <li>Highwall Scanning</li>
+          <li>Compliance Management</li>
+        </ul>
+      </div>
+      <div class="pricing-time">
+        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+        <div class="pricing-time-value">6–12 hours</div>
+      </div>
+      <p class="pricing-propeller">Est. Propeller: $12k per drone, usage-based</p>
+    </div>
+
+    <!-- Tier 2: On-Prem + Cloud -->
+    <div class="pricing-card featured">
+      <div class="pricing-tier-name">Tier 2</div>
+      <div class="pricing-tier-title">On-Prem + Cloud</div>
+      <div class="pricing-price">$60,000 – $100,000</div>
+      <p class="pricing-desc">Larger sites with semi-regular flights (1–3x per week). Basic survey applications.</p>
+      <div class="pricing-includes">
+        <h4>What's Included</h4>
+        <ul>
+          <li>On-prem processing</li>
+          <li>Skycatch cloud data sync</li>
+          <li>AI terrain data analysis (limited)</li>
+        </ul>
+      </div>
+      <div class="pricing-includes" style="margin-top: 16px;">
+        <h4>Differentiation</h4>
+        <ul>
+          <li>Real-Time Processing</li>
+          <li>On-Prem Photogrammetry</li>
+          <li>Site trained AI</li>
+          <li>Drone in a Box Automation</li>
+          <li>Data Merging</li>
+        </ul>
+      </div>
+      <div class="pricing-time">
+        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+        <div class="pricing-time-value">3–4 hours</div>
+      </div>
+      <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
+    </div>
+
+    <!-- Tier 3: Full Automation + Integrations -->
+    <div class="pricing-card">
+      <div class="pricing-tier-name">Tier 3</div>
+      <div class="pricing-tier-title">Full Automation + Integrations</div>
+      <div class="pricing-price">$150,000 – $300,000+</div>
+      <p class="pricing-desc">Large sites with daily flights or more. Data used for daily decision making with integrated data streams and multiple teams.</p>
+      <div class="pricing-includes">
+        <h4>What's Included</h4>
+        <ul>
+          <li>On-Prem + Cloud + Integrations</li>
+          <li>Unlimited AI terrain data analysis</li>
+          <li>Custom AI development</li>
+          <li>API access</li>
+        </ul>
+      </div>
+      <div class="pricing-includes" style="margin-top: 16px;">
+        <h4>Differentiation</h4>
+        <ul>
+          <li>Real-Time Data Sync</li>
+          <li>Integrated Analysis Outputs</li>
+          <li>On-Prem LiDAR</li>
+          <li>Custom AI training and integration</li>
+          <li>Custom Processing Outputs</li>
+          <li>On-site personnel</li>
+        </ul>
+      </div>
+      <div class="pricing-time">
+        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+        <div class="pricing-time-value">1–2 hours</div>
+      </div>
+      <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function downloadPDF(section) {
+  const btn = event.target.closest('button');
+  btn.disabled = true;
+  btn.textContent = 'Generating PDF...';
+
+  // Hide elements not in this PDF
+  const downloadBar = document.querySelector('.download-bar');
+  const comparisonSection = document.querySelector('.comparison-wrapper');
+  const pricingSection = document.querySelector('.pricing-section');
+
+  downloadBar.style.display = 'none';
+
+  let element, filename;
+
+  if (section === 'comparison') {
+    pricingSection.style.display = 'none';
+    element = document.body;
+    filename = 'Skycatch_vs_Propeller_Feature_Comparison.pdf';
+  } else {
+    comparisonSection.style.display = 'none';
+    element = document.body;
+    filename = 'Skycatch_Pricing_Tiers.pdf';
+  }
+
+  const opt = {
+    margin: [16, 16, 16, 16],
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  html2pdf().set(opt).from(element).save().then(() => {
+    // Restore visibility
+    downloadBar.style.display = 'flex';
+    comparisonSection.style.display = '';
+    pricingSection.style.display = '';
+    btn.disabled = false;
+    btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" width="16" height="16"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> ' +
+      (section === 'comparison' ? 'Download Feature Comparison PDF' : 'Download Pricing Tiers PDF');
+  });
+}
+</script>
+</body>
+</html>
