@@ -8,56 +8,92 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: #ffffff;
     color: #1a1a1a;
-    padding: 60px 80px;
+    padding: 40px 60px;
     max-width: 800px;
     margin: 0 auto;
   }
 
-  .logo {
+  /* Header */
+  .header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 40px;
+    justify-content: space-between;
+    margin-bottom: 32px;
   }
 
-  .logo svg {
-    width: 28px;
-    height: 28px;
-  }
+  .logo img { height: 32px; }
 
-  .logo span {
-    font-size: 16px;
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #0099e5;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #1a1a1a;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .download-btn:hover { background: #0077b3; }
+  .download-btn:disabled { background: #ccc; cursor: not-allowed; }
+  .download-btn svg { width: 14px; height: 14px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #e8e8e8;
+    margin-bottom: 36px;
   }
 
+  .tab {
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #999;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { color: #666; }
+
+  .tab.active {
+    color: #0099e5;
+    border-bottom-color: #0099e5;
+  }
+
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Comparison table */
   h1 {
-    font-size: 36px;
+    font-size: 28px;
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
     letter-spacing: -0.5px;
   }
 
-  .comparison-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
+  .comparison-table { width: 100%; border-collapse: collapse; }
 
   .comparison-table thead th {
-    padding: 16px 20px;
+    padding: 14px 20px;
     text-align: center;
     font-size: 13px;
     font-weight: 600;
@@ -68,25 +104,18 @@
 
   .comparison-table thead th:first-child {
     text-align: left;
-    width: 40%;
+    width: 50%;
   }
 
   .comparison-table thead th.skycatch {
     background: #0099e5;
     color: #fff;
     border-radius: 8px 8px 0 0;
-    font-size: 13px;
-    font-weight: 600;
     letter-spacing: 0.5px;
   }
 
-  .comparison-table thead th.propeller {
-    color: #666;
-  }
-
-  /* Category header rows */
   .category-header td {
-    padding: 28px 0 10px 0;
+    padding: 24px 0 8px 0;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -95,13 +124,8 @@
     border-bottom: 1px solid #e8e8e8;
   }
 
-  .category-header:first-of-type td {
-    padding-top: 16px;
-  }
-
-  /* Feature rows */
   .feature-row td {
-    padding: 14px 20px;
+    padding: 12px 20px;
     font-size: 14px;
     color: #333;
     border-bottom: 1px solid #f0f0f0;
@@ -115,16 +139,12 @@
     font-weight: 400;
   }
 
-  .feature-row:hover {
-    background: #fafcff;
-  }
+  .feature-row:hover { background: #fafcff; }
 
-  /* Skycatch column background highlight */
   .feature-row td:nth-child(2) {
     background: rgba(0, 153, 229, 0.03);
   }
 
-  /* Check and X icons */
   .check {
     display: inline-flex;
     align-items: center;
@@ -153,47 +173,32 @@
     line-height: 1;
   }
 
-  /* Note text */
-  .note {
-    display: block;
-    font-size: 11px;
-    color: #999;
-    margin-top: 4px;
-    line-height: 1.4;
-    font-style: italic;
-  }
-
-  /* Pricing section */
-  .pricing-section {
-    margin-top: 80px;
-  }
-
+  /* Pricing */
   .pricing-section h2 {
     font-size: 28px;
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     letter-spacing: -0.3px;
   }
 
   .pricing-subtitle {
     font-size: 14px;
     color: #888;
-    margin-bottom: 40px;
-    max-width: 700px;
+    margin-bottom: 32px;
     line-height: 1.5;
   }
 
   .pricing-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
 
   .pricing-card {
     border: 1px solid #e8e8e8;
     border-radius: 12px;
-    padding: 32px 28px;
+    padding: 24px 20px;
     position: relative;
   }
 
@@ -205,96 +210,93 @@
   .pricing-card.featured::before {
     content: 'MOST POPULAR';
     position: absolute;
-    top: -12px;
+    top: -11px;
     left: 50%;
     transform: translateX(-50%);
     background: #0099e5;
     color: white;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
-    padding: 4px 14px;
+    padding: 3px 12px;
     border-radius: 20px;
   }
 
   .pricing-tier-name {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: #999;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .pricing-tier-title {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .pricing-price {
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 700;
     color: #0099e5;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .pricing-desc {
-    font-size: 13px;
+    font-size: 12px;
     color: #888;
     line-height: 1.5;
-    margin-bottom: 20px;
-    min-height: 60px;
+    margin-bottom: 16px;
+    min-height: 50px;
   }
 
   .pricing-includes h4 {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: #999;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
-  .pricing-includes ul {
-    list-style: none;
-    padding: 0;
-  }
+  .pricing-includes ul { list-style: none; padding: 0; }
 
   .pricing-includes li {
-    font-size: 13px;
+    font-size: 12px;
     color: #444;
-    padding: 6px 0;
+    padding: 4px 0;
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
     line-height: 1.4;
   }
 
   .pricing-includes li::before {
     content: '';
     display: inline-block;
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
     background: #e6f7ee;
     border-radius: 50%;
     margin-top: 1px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M11.2 3.6L5.6 9.8 2.8 7' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 10px;
+    background-size: 9px;
   }
 
   .pricing-time {
-    margin-top: 20px;
-    padding-top: 16px;
+    margin-top: 16px;
+    padding-top: 12px;
     border-top: 1px solid #f0f0f0;
   }
 
   .pricing-time-label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -303,293 +305,243 @@
   }
 
   .pricing-time-value {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #1a1a1a;
   }
 
   .pricing-propeller {
-    margin-top: 12px;
-    font-size: 12px;
+    margin-top: 10px;
+    font-size: 11px;
     color: #bbb;
     font-style: italic;
   }
 
-  .download-bar {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-
-  .download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: #0099e5;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .download-btn:hover {
-    background: #0077b3;
-  }
-
-  .download-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-
-  .download-btn svg {
-    width: 16px;
-    height: 16px;
-  }
-
   @media print {
-    body { padding: 30px 40px; }
+    .tabs, .header .download-btn { display: none; }
+    .page { display: block !important; }
     .pricing-section { page-break-before: always; }
-    .download-bar { display: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- Logo -->
-<div class="logo">
-  <img src="SkycatchLogo.png" alt="Skycatch" style="height: 36px;">
-</div>
-
-<!-- Download buttons -->
-<div class="download-bar">
-  <button class="download-btn" onclick="downloadPDF('comparison')">
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <img src="SkycatchLogo.png" alt="Skycatch">
+  </div>
+  <button class="download-btn" id="pdf-btn" onclick="downloadCurrentPDF()">
     <svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Download Feature Comparison PDF
-  </button>
-  <button class="download-btn" onclick="downloadPDF('pricing')">
-    <svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Download Pricing Tiers PDF
+    Download PDF
   </button>
 </div>
 
-<div class="comparison-wrapper">
-<h1>Skycatch vs Propeller — Feature Comparison</h1>
-
-<table class="comparison-table">
-  <thead>
-    <tr>
-      <th></th>
-      <th class="skycatch">Skycatch</th>
-      <th class="propeller">Propeller</th>
-    </tr>
-  </thead>
-  <tbody>
-
-    <!-- ON-PREMISES SOLUTION -->
-    <tr class="category-header"><td colspan="3">On-Premises Solution</td></tr>
-    <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Scalability</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-
-    <!-- CLOUD SOLUTION -->
-    <tr class="category-header"><td colspan="3">Cloud Solution</td></tr>
-    <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Scalability</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-
-    <!-- AUTOMATED ROAD ANALYSIS -->
-    <tr class="category-header"><td colspan="3">Automated Road Analysis</td></tr>
-    <tr class="feature-row"><td>End-to-End Automation</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Centerline Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Width Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Longitudinal Slope Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Camber Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Turn Radius</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Berm Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Road Roughness Factor</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Design Comparison &amp; Validation</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-
-    <!-- BASIC ANALYSIS TOOLS -->
-    <tr class="category-header"><td colspan="3">Basic Analysis Tools</td></tr>
-    <tr class="feature-row"><td>Annotations</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Distance &amp; Grade</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Volumetrics</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Cut &amp; Fill</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Design File Comparison</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-
-    <!-- CAPTURE AUTOMATION -->
-    <tr class="category-header"><td colspan="3">Capture Automation</td></tr>
-    <tr class="feature-row"><td>Cloud Mission Planning</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Drone-in-a-Box Mission Planning</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Highwall Scanning Capture</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Fully Autonomous Drone Orchestration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Compliance Management</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Drone Fleet Management</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Automated Flight Record Tracking</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-
-    <!-- POINT SOLUTIONS -->
-    <tr class="category-header"><td colspan="3">Point Solutions</td></tr>
-    <tr class="feature-row"><td>Machine Measure Up</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-
-    <!-- ENTERPRISE -->
-    <tr class="category-header"><td colspan="3">Enterprise</td></tr>
-    <tr class="feature-row"><td>SAML Authentication</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-    <tr class="feature-row"><td>Unlimited Users</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Custom Integrations</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Cloud to Cloud Sync</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Custom ML Development</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
-    <tr class="feature-row"><td>Dedicated 24/7 Support</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
-
-  </tbody>
-</table>
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('comparison')">Feature Comparison</button>
+  <button class="tab" onclick="switchTab('pricing')">Pricing Tiers</button>
 </div>
 
-<!-- PRICING TIERS -->
-<div class="pricing-section">
-  <h2>Pricing Tiers</h2>
-  <p class="pricing-subtitle">Pricing is aligned through a solution fit process with customers to match deployment and pricing with key customer value points.</p>
+<!-- Page 1: Feature Comparison -->
+<div class="page active" id="page-comparison">
+  <div class="comparison-wrapper">
+    <h1>Skycatch vs Propeller — Feature Comparison</h1>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="skycatch">Skycatch</th>
+          <th class="propeller">Propeller</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="category-header"><td colspan="3">On-Premises Solution</td></tr>
+        <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Scalability</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
 
-  <div class="pricing-grid">
+        <tr class="category-header"><td colspan="3">Cloud Solution</td></tr>
+        <tr class="feature-row"><td>Photogrammetry Processing</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>LiDAR Processing</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Drone-in-a-Box Processing Integration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Automated Road Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Advanced Object Classification &amp; Removal</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Advanced Feature Detection (Toes &amp; Crests, etc)</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Automated Data Merging</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Scalability</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
 
-    <!-- Tier 1: Cloud -->
-    <div class="pricing-card">
-      <div class="pricing-tier-name">Tier 1</div>
-      <div class="pricing-tier-title">Cloud</div>
-      <div class="pricing-price">$12,000 – $45,000</div>
-      <p class="pricing-desc">Small sites with monthly or weekly reporting where turnaround time is flexible. Low data usage.</p>
-      <div class="pricing-includes">
-        <h4>What's Included</h4>
-        <ul>
-          <li>Per site subscription</li>
-          <li>Baseline processing and collaboration</li>
-          <li>Limited reporting templates</li>
-        </ul>
+        <tr class="category-header"><td colspan="3">Automated Road Analysis</td></tr>
+        <tr class="feature-row"><td>End-to-End Automation</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Centerline Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Width Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Longitudinal Slope Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Camber Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Turn Radius</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Berm Analysis</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Road Roughness Factor</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Design Comparison &amp; Validation</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+
+        <tr class="category-header"><td colspan="3">Basic Analysis Tools</td></tr>
+        <tr class="feature-row"><td>Annotations</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Distance &amp; Grade</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Volumetrics</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Cut &amp; Fill</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Design File Comparison</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+
+        <tr class="category-header"><td colspan="3">Capture Automation</td></tr>
+        <tr class="feature-row"><td>Cloud Mission Planning</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Drone-in-a-Box Mission Planning</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Highwall Scanning Capture</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Fully Autonomous Drone Orchestration</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Compliance Management</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Drone Fleet Management</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Automated Flight Record Tracking</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+
+        <tr class="category-header"><td colspan="3">Point Solutions</td></tr>
+        <tr class="feature-row"><td>Machine Measure Up</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+
+        <tr class="category-header"><td colspan="3">Enterprise</td></tr>
+        <tr class="feature-row"><td>SAML Authentication</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+        <tr class="feature-row"><td>Unlimited Users</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Custom Integrations</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Cloud to Cloud Sync</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Custom ML Development</td><td><span class="check">&#10003;</span></td><td><span class="x-mark">&#10007;</span></td></tr>
+        <tr class="feature-row"><td>Dedicated 24/7 Support</td><td><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Page 2: Pricing Tiers -->
+<div class="page" id="page-pricing">
+  <div class="pricing-section">
+    <h2>Pricing Tiers</h2>
+    <p class="pricing-subtitle">Pricing is aligned through a solution fit process with customers to match deployment and pricing with key customer value points.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier-name">Tier 1</div>
+        <div class="pricing-tier-title">Cloud</div>
+        <div class="pricing-price">$12,000 – $45,000</div>
+        <p class="pricing-desc">Small sites with monthly or weekly reporting where turnaround time is flexible. Low data usage.</p>
+        <div class="pricing-includes">
+          <h4>What's Included</h4>
+          <ul>
+            <li>Per site subscription</li>
+            <li>Baseline processing and collaboration</li>
+            <li>Limited reporting templates</li>
+          </ul>
+        </div>
+        <div class="pricing-includes" style="margin-top: 12px;">
+          <h4>Differentiation</h4>
+          <ul>
+            <li>Automated Processing</li>
+            <li>Capture Automation</li>
+            <li>Highwall Scanning</li>
+            <li>Compliance Management</li>
+          </ul>
+        </div>
+        <div class="pricing-time">
+          <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+          <div class="pricing-time-value">6–12 hours</div>
+        </div>
+        <p class="pricing-propeller">Est. Propeller: $12k per drone, usage-based</p>
       </div>
-      <div class="pricing-includes" style="margin-top: 16px;">
-        <h4>Differentiation</h4>
-        <ul>
-          <li>Automated Processing</li>
-          <li>Capture Automation</li>
-          <li>Highwall Scanning</li>
-          <li>Compliance Management</li>
-        </ul>
+
+      <div class="pricing-card featured">
+        <div class="pricing-tier-name">Tier 2</div>
+        <div class="pricing-tier-title">On-Prem + Cloud</div>
+        <div class="pricing-price">$60,000 – $100,000</div>
+        <p class="pricing-desc">Larger sites with semi-regular flights (1–3x per week). Basic survey applications.</p>
+        <div class="pricing-includes">
+          <h4>What's Included</h4>
+          <ul>
+            <li>On-prem processing</li>
+            <li>Skycatch cloud data sync</li>
+            <li>AI terrain data analysis (limited)</li>
+          </ul>
+        </div>
+        <div class="pricing-includes" style="margin-top: 12px;">
+          <h4>Differentiation</h4>
+          <ul>
+            <li>Real-Time Processing</li>
+            <li>On-Prem Photogrammetry</li>
+            <li>Site trained AI</li>
+            <li>Drone in a Box Automation</li>
+            <li>Data Merging</li>
+          </ul>
+        </div>
+        <div class="pricing-time">
+          <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+          <div class="pricing-time-value">3–4 hours</div>
+        </div>
+        <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
       </div>
-      <div class="pricing-time">
-        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
-        <div class="pricing-time-value">6–12 hours</div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier-name">Tier 3</div>
+        <div class="pricing-tier-title">Full Automation + Integrations</div>
+        <div class="pricing-price">$150,000 – $300,000+</div>
+        <p class="pricing-desc">Large sites with daily flights or more. Data used for daily decision making with integrated data streams and multiple teams.</p>
+        <div class="pricing-includes">
+          <h4>What's Included</h4>
+          <ul>
+            <li>On-Prem + Cloud + Integrations</li>
+            <li>Unlimited AI terrain data analysis</li>
+            <li>Custom AI development</li>
+            <li>API access</li>
+          </ul>
+        </div>
+        <div class="pricing-includes" style="margin-top: 12px;">
+          <h4>Differentiation</h4>
+          <ul>
+            <li>Real-Time Data Sync</li>
+            <li>Integrated Analysis Outputs</li>
+            <li>On-Prem LiDAR</li>
+            <li>Custom AI training and integration</li>
+            <li>Custom Processing Outputs</li>
+            <li>On-site personnel</li>
+          </ul>
+        </div>
+        <div class="pricing-time">
+          <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
+          <div class="pricing-time-value">1–2 hours</div>
+        </div>
+        <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
       </div>
-      <p class="pricing-propeller">Est. Propeller: $12k per drone, usage-based</p>
     </div>
-
-    <!-- Tier 2: On-Prem + Cloud -->
-    <div class="pricing-card featured">
-      <div class="pricing-tier-name">Tier 2</div>
-      <div class="pricing-tier-title">On-Prem + Cloud</div>
-      <div class="pricing-price">$60,000 – $100,000</div>
-      <p class="pricing-desc">Larger sites with semi-regular flights (1–3x per week). Basic survey applications.</p>
-      <div class="pricing-includes">
-        <h4>What's Included</h4>
-        <ul>
-          <li>On-prem processing</li>
-          <li>Skycatch cloud data sync</li>
-          <li>AI terrain data analysis (limited)</li>
-        </ul>
-      </div>
-      <div class="pricing-includes" style="margin-top: 16px;">
-        <h4>Differentiation</h4>
-        <ul>
-          <li>Real-Time Processing</li>
-          <li>On-Prem Photogrammetry</li>
-          <li>Site trained AI</li>
-          <li>Drone in a Box Automation</li>
-          <li>Data Merging</li>
-        </ul>
-      </div>
-      <div class="pricing-time">
-        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
-        <div class="pricing-time-value">3–4 hours</div>
-      </div>
-      <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
-    </div>
-
-    <!-- Tier 3: Full Automation + Integrations -->
-    <div class="pricing-card">
-      <div class="pricing-tier-name">Tier 3</div>
-      <div class="pricing-tier-title">Full Automation + Integrations</div>
-      <div class="pricing-price">$150,000 – $300,000+</div>
-      <p class="pricing-desc">Large sites with daily flights or more. Data used for daily decision making with integrated data streams and multiple teams.</p>
-      <div class="pricing-includes">
-        <h4>What's Included</h4>
-        <ul>
-          <li>On-Prem + Cloud + Integrations</li>
-          <li>Unlimited AI terrain data analysis</li>
-          <li>Custom AI development</li>
-          <li>API access</li>
-        </ul>
-      </div>
-      <div class="pricing-includes" style="margin-top: 16px;">
-        <h4>Differentiation</h4>
-        <ul>
-          <li>Real-Time Data Sync</li>
-          <li>Integrated Analysis Outputs</li>
-          <li>On-Prem LiDAR</li>
-          <li>Custom AI training and integration</li>
-          <li>Custom Processing Outputs</li>
-          <li>On-site personnel</li>
-        </ul>
-      </div>
-      <div class="pricing-time">
-        <div class="pricing-time-label">Time to Actionable Data (500ha)</div>
-        <div class="pricing-time-value">1–2 hours</div>
-      </div>
-      <p class="pricing-propeller">Propeller: No On-Prem Solution</p>
-    </div>
-
   </div>
 </div>
 
 <script>
-function downloadPDF(section) {
-  const btn = event.target.closest('button');
+let currentTab = 'comparison';
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('page-' + tab).classList.add('active');
+}
+
+function downloadCurrentPDF() {
+  const btn = document.getElementById('pdf-btn');
   btn.disabled = true;
-  btn.textContent = 'Generating PDF...';
+  btn.textContent = 'Generating...';
 
-  // Hide elements not in this PDF
-  const downloadBar = document.querySelector('.download-bar');
-  const comparisonSection = document.querySelector('.comparison-wrapper');
-  const pricingSection = document.querySelector('.pricing-section');
-
-  downloadBar.style.display = 'none';
-
-  let element, filename;
-
-  if (section === 'comparison') {
-    pricingSection.style.display = 'none';
-    element = document.body;
-    filename = 'Skycatch_vs_Propeller_Feature_Comparison.pdf';
-  } else {
-    comparisonSection.style.display = 'none';
-    element = document.body;
-    filename = 'Skycatch_Pricing_Tiers.pdf';
-  }
+  const page = document.getElementById('page-' + currentTab);
+  const filename = currentTab === 'comparison'
+    ? 'Skycatch_vs_Propeller_Feature_Comparison.pdf'
+    : 'Skycatch_Pricing_Tiers.pdf';
 
   const opt = {
-    margin: [16, 16, 16, 16],
+    margin: [12, 12, 12, 12],
     filename: filename,
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: { scale: 2, useCORS: true, letterRendering: true },
@@ -597,14 +549,9 @@ function downloadPDF(section) {
     pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
   };
 
-  html2pdf().set(opt).from(element).save().then(() => {
-    // Restore visibility
-    downloadBar.style.display = 'flex';
-    comparisonSection.style.display = '';
-    pricingSection.style.display = '';
+  html2pdf().set(opt).from(page).save().then(() => {
     btn.disabled = false;
-    btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" width="16" height="16"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> ' +
-      (section === 'comparison' ? 'Download Feature Comparison PDF' : 'Download Pricing Tiers PDF');
+    btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M8 1v9M8 10L4.5 6.5M8 10l3.5-3.5M2 12v2h12v-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF';
   });
 }
 </script>
